@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Influencer Deal Analyzer — Instagram</title>
+  <meta name="description" content="Analyze Instagram influencer accounts and calculate profitable deal pricing based on reel performance." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <!-- ── Header ── -->
+    <header class="header">
+      <div class="header-inner">
+        <div class="logo">
+          <span class="logo-icon">📊</span>
+          <h1>Influencer Analyzer</h1>
+        </div>
+        <p class="subtitle">Scrape reels. Crunch numbers. Make profitable deals.</p>
+      </div>
+    </header>
+
+    <!-- ── Search ── -->
+    <section class="search-section">
+      <form id="searchForm" class="search-form">
+        <div class="input-wrap">
+          <span class="at-sign">@</span>
+          <input
+            type="text"
+            id="handleInput"
+            placeholder="Enter Instagram handle…"
+            autocomplete="off"
+            spellcheck="false"
+            required
+          />
+        </div>
+        <button type="submit" id="searchBtn">
+          <span class="btn-text">Analyze</span>
+          <span class="btn-loader" hidden>
+            <span class="spinner"></span>
+          </span>
+        </button>
+      </form>
+      <p id="errorMsg" class="error-msg" hidden></p>
+    </section>
+
+    <!-- ── Results (hidden until loaded) ── -->
+    <main id="results" class="results" hidden>
+
+      <!-- Profile card -->
+      <section class="profile-card glass-card" id="profileCard">
+        <img id="profilePic" class="profile-pic" src="" alt="" />
+        <div class="profile-info">
+          <div class="profile-name-row">
+            <h2 id="profileName"></h2>
+            <span id="verifiedBadge" class="badge verified" hidden>✓</span>
+          </div>
+          <p id="profileHandle" class="handle"></p>
+          <p id="profileBio" class="bio"></p>
+          <div class="profile-stats">
+            <div class="stat">
+              <span id="followerCount" class="stat-num"></span>
+              <span class="stat-label">Followers</span>
+            </div>
+            <div class="stat">
+              <span id="followingCount" class="stat-num"></span>
+              <span class="stat-label">Following</span>
+            </div>
+            <div class="stat">
+              <span id="postCount" class="stat-num"></span>
+              <span class="stat-label">Posts</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Key metrics -->
+      <section class="metrics-grid">
+        <div class="metric-card glass-card">
+          <span class="metric-label">Avg Views</span>
+          <span id="avgViews" class="metric-value"></span>
+        </div>
+        <div class="metric-card glass-card">
+          <span class="metric-label">Median Views</span>
+          <span id="medianViews" class="metric-value"></span>
+        </div>
+        <div class="metric-card glass-card">
+          <span class="metric-label">Consistency</span>
+          <span id="consistency" class="metric-value"></span>
+        </div>
+        <div class="metric-card glass-card">
+          <span class="metric-label">Avg Engagement Rate</span>
+          <span id="avgEngRate" class="metric-value grade"></span>
+        </div>
+        <div class="metric-card glass-card">
+          <span class="metric-label">View Trend</span>
+          <span id="viewTrend" class="metric-value trend"></span>
+        </div>
+        <div class="metric-card glass-card">
+          <span class="metric-label">Reels Analyzed</span>
+          <span id="reelCount" class="metric-value"></span>
+        </div>
+      </section>
+
+      <!-- Deal options -->
+      <section class="deal-section glass-card">
+        <h3 class="section-title">💰 Deal Options</h3>
+        <p class="deal-subtitle">Anchored on <span id="dealMedian"></span> median views — your revenue/reel: <strong id="dealRevenue"></strong></p>
+        <p id="pinnedNotice" class="pinned-notice" hidden></p>
+
+        <!-- Tab buttons -->
+        <div class="deal-tabs">
+          <button class="deal-tab active" data-deal="0">🟢 Best For You</button>
+          <button class="deal-tab" data-deal="1">🟡 Balanced</button>
+          <button class="deal-tab" data-deal="2">🔴 Max Offer</button>
+        </div>
+
+        <!-- Deal panels (JS toggles visibility) -->
+        <div id="dealPanels"></div>
+      </section>
+
+      <!-- View trend sparkline -->
+      <section class="chart-section glass-card">
+        <h3 class="section-title">📈 View Performance (newest → oldest)</h3>
+        <canvas id="sparkline" width="800" height="200"></canvas>
+      </section>
+
+      <!-- Individual reels -->
+      <section class="reels-section">
+        <h3 class="section-title">🎬 Recent Reels</h3>
+        <div id="reelsGrid" class="reels-grid"></div>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
